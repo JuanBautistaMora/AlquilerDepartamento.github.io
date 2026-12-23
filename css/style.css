@@ -271,20 +271,9 @@ p{ margin:0 0 1em; color: var(--cream-dim); }
   padding: 26px; background: var(--ink-soft);
 }
 .calendar-card h4{ font-family: var(--font-body); font-weight:500; font-size: .95rem; letter-spacing:.06em; text-transform:uppercase; color: var(--gold-soft); margin-bottom: 1.1em; }
-.calendar-grid{ display:grid; grid-template-columns: repeat(7,1fr); gap: 6px; }
-.cal-dow-row{ margin-bottom: 8px; }
-.cal-dow{ text-align:center; font-size:.7rem; color: var(--sage-mid); letter-spacing:.08em; }
-.calendar-days{ margin-bottom: 18px; }
-.cal-day{
-  aspect-ratio: 1; display:flex; align-items:center; justify-content:center;
-  font-size:.78rem; color: var(--cream-dim); background: var(--sage);
-  border-radius: var(--radius); opacity: .55;
-}
-.cal-day.is-blank{ background: transparent; }
-.cal-day.is-booked{ background: rgba(201,162,75,.16); color: var(--gold-soft); opacity: 1; border: 1px solid rgba(201,162,75,.4); }
-.calendar-status{
-  display:inline-block; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color: var(--sage-mid); border-top: 1px solid var(--sage-line); padding-top: 14px; width:100%;
+.calendar-embed{
+  display:block; width:100%; height:600px; border:0;
+  border-radius: var(--radius); background: var(--cream);
 }
 
 /* =====================================================
@@ -374,4 +363,6 @@ p{ margin:0 0 1em; color: var(--cream-dim); }
   .gallery-grid{ grid-template-columns: 1fr 1fr; }
   .hero-actions{ flex-direction:column; align-items:stretch; }
   .btn{ text-align:center; }
+  .calendar-card{ padding: 18px; }
+  .calendar-embed{ height: 500px; }
 }

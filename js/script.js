@@ -98,32 +98,3 @@ if (videoTrigger) {
     if (videoModal.classList.contains('is-open') && e.key === 'Escape') closeVideoModal();
   });
 }
-
-// ---------- Availability calendar mockup ----------
-// Purely visual placeholder for the current month, until the Supabase-backed
-// live calendar is wired up. A couple of days are marked "booked" just to
-// preview how the real thing will look.
-function renderMockCalendar(containerId, bookedDays) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const firstDay = new Date(year, month, 1);
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  // Monday-first offset
-  const startOffset = (firstDay.getDay() + 6) % 7;
-
-  let html = '';
-  for (let i = 0; i < startOffset; i++) {
-    html += '<span class="cal-day is-blank"></span>';
-  }
-  for (let d = 1; d <= daysInMonth; d++) {
-    const booked = bookedDays.includes(d);
-    html += `<span class="cal-day${booked ? ' is-booked' : ''}">${d}</span>`;
-  }
-  el.innerHTML = html;
-}
-
-renderMockCalendar('calMontaneses', [3, 4, 5, 14, 15, 22]);
-renderMockCalendar('calCabildo', [8, 9, 19, 20, 21]);
