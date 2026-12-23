@@ -118,7 +118,7 @@ p{ margin:0 0 1em; color: var(--cream-dim); }
    Home property selector
 ===================================================== */
 .home-hero{
-  padding: 170px 28px 58px;
+  padding: clamp(168px, 18vh, 200px) 28px 58px;
   text-align:center;
   background: radial-gradient(ellipse at 50% 0%, rgba(51,71,59,.58), transparent 68%);
 }
@@ -472,7 +472,7 @@ p{ margin:0 0 1em; color: var(--cream-dim); }
   .main-nav a.nav-cta{ margin: 14px 28px; width: calc(100% - 56px); text-align:center; }
   .nav-toggle{ display:flex; }
 
-  .home-hero{ padding-top:145px; }
+  .home-hero{ padding-top:clamp(156px, 19vh, 176px); }
   .property-selector{ gap:18px; padding-bottom:64px; }
   .property-card-image{ min-height:320px; }
 
@@ -490,7 +490,7 @@ p{ margin:0 0 1em; color: var(--cream-dim); }
 }
 
 @media (max-width: 520px){
-  .home-hero{ padding:132px 20px 42px; }
+  .home-hero{ padding:clamp(148px, 18vh, 160px) 20px 42px; }
   .home-hero h1{ font-size:2.35rem; }
   .property-selector{ grid-template-columns:1fr; padding:20px 18px 52px; gap:20px; }
   .property-card-image{ min-height:320px; }
