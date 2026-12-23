@@ -136,6 +136,13 @@ p{ margin:0 0 1em; color: var(--cream-dim); }
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:28px;
 }
+.property-selector-title{
+  grid-column:1 / -1;
+  margin:0 0 2px;
+  text-align:center;
+  font-size:clamp(1.9rem, 3.5vw, 2.6rem);
+  line-height:1.15;
+}
 .property-card{
   min-width:0;
   overflow:hidden;
