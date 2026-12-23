@@ -1,7 +1,7 @@
 // ---------- Mobile nav ----------
 const navToggle = document.getElementById('navToggle');
 const mainNav = document.getElementById('mainNav');
-if (navToggle) {
+if (navToggle && mainNav) {
   navToggle.addEventListener('click', () => {
     const isOpen = mainNav.classList.toggle('is-open');
     navToggle.setAttribute('aria-expanded', String(isOpen));
@@ -24,6 +24,7 @@ const lightboxPrev = document.getElementById('lightboxPrev');
 const lightboxNext = document.getElementById('lightboxNext');
 
 let currentGalleryImages = [];
+let currentGalleryAlts = [];
 let currentIndex = 0;
 
 function bgUrl(el) {
@@ -32,8 +33,9 @@ function bgUrl(el) {
   return match ? match[1] : '';
 }
 
-function openLightbox(images, index) {
+function openLightbox(images, alts, index) {
   currentGalleryImages = images;
+  currentGalleryAlts = alts;
   currentIndex = index;
   updateLightboxImage();
   lightbox.classList.add('is-open');
@@ -42,6 +44,7 @@ function openLightbox(images, index) {
 
 function updateLightboxImage() {
   lightboxImg.src = currentGalleryImages[currentIndex];
+  lightboxImg.alt = currentGalleryAlts[currentIndex];
 }
 
 function closeLightbox() {
@@ -49,30 +52,33 @@ function closeLightbox() {
   document.body.style.overflow = '';
 }
 
-document.querySelectorAll('.gallery').forEach(gallery => {
-  const buttons = Array.from(gallery.querySelectorAll('[data-index]'));
-  const images = buttons.map(bgUrl);
-  buttons.forEach((btn, i) => {
-    btn.addEventListener('click', () => openLightbox(images, i));
+if (lightbox && lightboxImg && lightboxClose && lightboxPrev && lightboxNext) {
+  document.querySelectorAll('.gallery').forEach(gallery => {
+    const buttons = Array.from(gallery.querySelectorAll('[data-index]'));
+    const images = buttons.map(bgUrl);
+    const alts = buttons.map(btn => btn.getAttribute('aria-label') || btn.querySelector('.gallery-tag').textContent);
+    buttons.forEach((btn, i) => {
+      btn.addEventListener('click', () => openLightbox(images, alts, i));
+    });
   });
-});
 
-lightboxClose.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-lightboxPrev.addEventListener('click', () => {
-  currentIndex = (currentIndex - 1 + currentGalleryImages.length) % currentGalleryImages.length;
-  updateLightboxImage();
-});
-lightboxNext.addEventListener('click', () => {
-  currentIndex = (currentIndex + 1) % currentGalleryImages.length;
-  updateLightboxImage();
-});
-document.addEventListener('keydown', (e) => {
-  if (!lightbox.classList.contains('is-open')) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') lightboxPrev.click();
-  if (e.key === 'ArrowRight') lightboxNext.click();
-});
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  lightboxPrev.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + currentGalleryImages.length) % currentGalleryImages.length;
+    updateLightboxImage();
+  });
+  lightboxNext.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % currentGalleryImages.length;
+    updateLightboxImage();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') lightboxPrev.click();
+    if (e.key === 'ArrowRight') lightboxNext.click();
+  });
+}
 
 // ---------- Video modal (Cabildo tour) ----------
 const videoModal = document.getElementById('videoModal');
@@ -90,7 +96,7 @@ function closeVideoModal() {
   document.body.style.overflow = '';
   cabildoVideo.pause();
 }
-if (videoTrigger) {
+if (videoTrigger && videoModal && videoClose && cabildoVideo) {
   videoTrigger.addEventListener('click', openVideoModal);
   videoClose.addEventListener('click', closeVideoModal);
   videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
